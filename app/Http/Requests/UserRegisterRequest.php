@@ -26,22 +26,58 @@ class UserRegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => "required|string|min:3|max:255" ,
-            "email" => "required|email|unique:users,email" ,
-            "password" => [
-                "required" ,
-                "string" ,
-                "confirmed" ,
+            'name' => ['required', 'string', 'min:3', 'max:255'],
+            'email' => ['required', 'email', 'unique:users,email'],
+            'password' => [
+                'required',
+                'string',
+                'confirmed',
                 Password::min(8)
-                  ->letters()
-                  ->mixedCase()
-                  ->numbers()
-                  ->symbols()
-            ] ,
-            "role" => [
-                "required" ,
-                Rule::in(UserRole::registrableValues())
-            ]
+                    ->letters()
+                    ->mixedCase()
+                    ->numbers()
+                    ->symbols(),
+            ],
+            'role' => [
+                'required',
+                Rule::in(UserRole::registrableValues()),
+            ],
+        ];
+    }
+
+    /**
+     * Get custom human-readable attribute names for validator errors.
+     *
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+            'name' => 'full name',
+            'email' => 'email address',
+            'password' => 'password',
+            'role' => 'role',
+        ];
+    }
+
+    /**
+     * Get the error messages for the defined validation rules.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'name.required' => 'The full name is required.',
+            'name.min' => 'The full name must be at least 3 characters.',
+            'name.max' => 'The full name may not exceed 255 characters.',
+            'email.required' => 'The email address is required.',
+            'email.email' => 'Please provide a valid email address.',
+            'email.unique' => 'An account with this email address already exists.',
+            'password.required' => 'The password is required.',
+            'password.confirmed' => 'The password confirmation does not match.',
+            'role.required' => 'Please select a role.',
+            'role.in' => 'The selected role is not valid.',
         ];
     }
 }
