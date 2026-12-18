@@ -46,4 +46,9 @@ class AuthController extends Controller
              return ApiSchemaStatic::Schema(401, false, null, "Email or password not valid", "please enter vaild email and password");
         }
     }
+
+    public function logout(Request $request){
+        $request->user()->currentAccessToken()->delete();
+        return ApiSchemaStatic::Schema(200, true, null, null, "User logout successfully");
+    }
 }

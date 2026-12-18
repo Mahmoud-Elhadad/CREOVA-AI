@@ -10,3 +10,4 @@ Route::get('/user', function (Request $request) {
 
 Route::post("register" , [AuthController::class , "register"])->name("user.register");
 Route::post("login" , [AuthController::class , "login"])->name("user.login");
+Route::post("logout" , [AuthController::class , "logout"])->name("user.logout")->middleware("auth:sanctum");
